@@ -1,0 +1,36 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SouvenirShop.AddEditProductWindow"
+        Title="Управление товаром"
+        Width="400" Height="550"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Spacing="10" Margin="15">
+        
+        <TextBlock Text="Название товара:"/>
+        <TextBox x:Name="tbName"/>
+
+        <TextBlock Text="Описание:"/>
+        <TextBox x:Name="tbDescription" Height="100" TextWrapping="Wrap" AcceptsReturn="True"/>
+
+        <TextBlock Text="Категория:"/>
+        <ComboBox x:Name="cbCategory" DisplayMemberBinding="{Binding Name}"/>
+
+        <TextBlock Text="Цена:"/>
+        <TextBox x:Name="tbPrice" Watermark="Например: 1500.50"/>
+
+        <TextBlock Text="Количество на складе:"/>
+        <TextBox x:Name="tbStockQuantity" Watermark="Например: 100"/>
+
+        <TextBlock Text="Путь к изображению (необязательно):"/>
+        <TextBox x:Name="tbImagePath"/>
+
+        <CheckBox x:Name="chkIsActive" Content="Товар активен" IsChecked="True"/>
+        
+        <TextBlock x:Name="tbError" Foreground="Red" HorizontalAlignment="Center"/>
+
+        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button x:Name="btnSave" Content="Сохранить" Click="Save_Click" Background="#0066CC" Foreground="White"/>
+            <Button x:Name="btnCancel" Content="Отмена" Click="Cancel_Click" Background="Gray" Foreground="White"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

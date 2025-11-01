@@ -1,0 +1,37 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SouvenirShop.AdminWindow"
+        Title="Панель администратора" Width="1024" Height="600"
+        WindowStartupLocation="CenterScreen">
+    <TabControl>
+        <TabItem Header="Управление товарами">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="5">
+                    <Button x:Name="btnAddProduct" Content="Добавить товар" Click="AddProduct_Click"/>
+                    <Button x:Name="btnEditProduct" Content="Редактировать" Click="EditProduct_Click"/>
+                    <Button x:Name="btnDeleteProduct" Content="Удалить" Click="DeleteProduct_Click"/>
+                </StackPanel>
+                
+                <DataGrid x:Name="ProductsGrid" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding ProductId}"/>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                        <DataGridTextColumn Header="Цена" Binding="{Binding Price}"/>
+                        <DataGridTextColumn Header="На складе" Binding="{Binding StockQuantity}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </TabItem>
+        
+        <TabItem Header="Управление сотрудниками">
+             <DataGrid x:Name="EmployeesGrid" AutoGenerateColumns="False" IsReadOnly="True">
+                 <DataGrid.Columns>
+                     <DataGridTextColumn Header="ID" Binding="{Binding EmployeeId}"/>
+                     <DataGridTextColumn Header="Логин" Binding="{Binding Login}"/>
+                     <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}"/>
+                     <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}"/>
+                 </DataGrid.Columns>
+             </DataGrid>
+        </TabItem>
+    </TabControl>
+</Window>

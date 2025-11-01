@@ -1,0 +1,33 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SouvenirShop.AddEditEmployeeWindow"
+        Title="?????????? ???????????"
+        Width="400" Height="450"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Spacing="10" Margin="15">
+        
+        <TextBlock Text="?????:"/>
+        <TextBox x:Name="tbLogin"/>
+
+        <TextBlock Text="??????:"/>
+        <TextBox x:Name="tbPassword" Watermark="???????? ??????, ????? ?? ??????"/>
+
+        <TextBlock Text="???:"/>
+        <TextBox x:Name="tbFirstName"/>
+
+        <TextBlock Text="???????:"/>
+        <TextBox x:Name="tbLastName"/>
+
+        <TextBlock Text="????:"/>
+        <ComboBox x:Name="cbRole" DisplayMemberBinding="{Binding Role}"/>
+
+        <CheckBox x:Name="chkIsActive" Content="???????" IsChecked="True"/>
+        
+        <TextBlock x:Name="tbError" Foreground="Red" HorizontalAlignment="Center"/>
+
+        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button x:Name="btnSave" Content="?????????" Click="Save_Click" Background="#0066CC" Foreground="White"/>
+            <Button x:Name="btnCancel" Content="??????" Click="Cancel_Click" Background="Gray" Foreground="White"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
